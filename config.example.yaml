@@ -1,0 +1,36 @@
+# AEGIS Configuration
+# Copy this file to config.yaml and customize
+
+# Model Configuration
+models:
+  orchestrator: mimo-v2.5-pro      # Main reasoning model
+  code_agent: mimo-v2.5-lite       # Fast code generation
+  security_agent: mimo-v2.5-pro    # Deep analysis needed
+  research_agent: mimo-v2.5-lite   # Fast research
+  data_agent: mimo-v2.5-lite       # Fast data processing
+
+# API Configuration
+api:
+  key: ${MIMO_API_KEY}              # Set via environment variable
+  base_url: https://platform.xiaomimimo.com/v1
+
+# Agent Configuration
+agents:
+  max_concurrent: 3                 # Max parallel agents
+  timeout: 300                      # Seconds per agent task
+  max_retries: 3                    # Retry attempts on failure
+  backoff_multiplier: 2.0           # Exponential backoff
+
+# Tool Configuration
+tools:
+  terminal: true
+  browser: true
+  file_system: true
+  git: true
+  database: true
+  http: true
+
+# Logging
+logging:
+  verbose: false
+  file: logs/aegis.log
